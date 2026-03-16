@@ -1,0 +1,36 @@
+.env
+.git/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database files — mounted as a volume at runtime
+*.db
+*.db-wal
+*.db-shm
+
+# Manuscript data — bind-mounted from host, never baked into image
+data/macula-hebrew/
+data/macula-greek/
+data/web/
+data/lxx/
+data/dss/
+data/bhsa/
+data/peshitta/
+data/byzantine-majority-text/
+data/nestle1904/
+data/sp/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Python virtualenv (shouldn't exist, but just in case)
+.venv/
+venv/
+env/
