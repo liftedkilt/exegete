@@ -1,0 +1,25 @@
+services:
+
+  # ---------------------------------------------------------------------------
+  # Pipeline — the exegete Python application
+  #
+  # Ollama runs on a remote host. Set OLLAMA_HOST in .env (see .env.example).
+  # The embedding model (all-MiniLM-L6-v2) runs locally inside this container.
+  # ---------------------------------------------------------------------------
+  pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data    # manuscript source files (bind-mount, host-managed)
+      - db:/app/db          # persisted SQLite database
+    environment:
+      DB_PATH: /app/db/exegete.db
+      TRANSLATE_API_BASE: http://${OLLAMA_HOST:?Set OLLAMA_HOST in .env}:11434/v1
+      TRANSLATE_MODEL: ${TRANSLATE_MODEL:-llama3}
+      JUDGE_API_BASE: http://${OLLAMA_HOST}:11434/v1
+      JUDGE_MODEL: ${JUDGE_MODEL:-llama3}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.85}
+    stdin_open: true
+    tty: false
+
+volumes:
+  db:    # exegete.db — persisted across container rebuilds

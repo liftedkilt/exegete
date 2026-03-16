@@ -1,0 +1,38 @@
+[
+  {
+    "id": "high_similarity",
+    "description": "Near-identical translations — should pass Tier 1",
+    "translation": "In the beginning God created the heavens and the earth.",
+    "control": "In the beginning God created the heavens and the earth.",
+    "expected_passes": true
+  },
+  {
+    "id": "synonym_variation",
+    "description": "Synonym word choice — still very similar",
+    "translation": "In the beginning God formed the sky and the land.",
+    "control": "In the beginning God created the heavens and the earth.",
+    "expected_passes": true
+  },
+  {
+    "id": "paraphrase_moderate",
+    "description": "Moderate paraphrase — borderline",
+    "translation": "When God first began his creative work, the cosmos came into existence.",
+    "control": "In the beginning God created the heavens and the earth.",
+    "expected_passes": null,
+    "note": "Threshold-dependent; used to bracket the calibration range"
+  },
+  {
+    "id": "meaning_shift",
+    "description": "Significant meaning shift — should fail Tier 1",
+    "translation": "The earth was made by natural forces over billions of years without divine involvement.",
+    "control": "In the beginning God created the heavens and the earth.",
+    "expected_passes": false
+  },
+  {
+    "id": "hallucination",
+    "description": "Hallucinated content — should fail Tier 1",
+    "translation": "In the beginning Adam and Eve stood together beneath the great tree of life.",
+    "control": "In the beginning God created the heavens and the earth.",
+    "expected_passes": false
+  }
+]
