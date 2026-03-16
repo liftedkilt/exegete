@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.pycache
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+
+# Dataset clones — fetched separately, never committed
+# See SOURCES.md for acquisition instructions and license details.
+# WARNING: Do not commit CATSS LXX, BHSA, or DJD DSS data — license restrictions apply.
+data/macula-hebrew/
+data/macula-greek/
+data/web/
+data/lxx/
+data/dss/
+data/bhsa/
+data/peshitta/
+data/byzantine-majority-text/
+data/nestle1904/
+data/sp/
+
+# Local environment — never commit
+.env
+
+# Python virtualenv
+.venv/
+venv/
+env/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Editor
+.vscode/
+.idea/
+*.swp
